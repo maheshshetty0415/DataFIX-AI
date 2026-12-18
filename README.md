@@ -140,3 +140,14 @@ Open your browser at:
 1. **Non-Destructive Operations**: Uploaded raw datasets are stored strictly in `backend/uploads/` as immutable originals. All repairs operate strictly on isolated working copies in `backend/cleaned/{dataset_id}_cleaned.csv`.
 2. **No Data Fabrication**: Anomaly values are flagged for review rather than replaced with invented numbers. Missing identifier columns are never auto-imputed.
 3. **Traceability**: Every accepted or autonomous correction logs an immutable audit event in SQLite.
+
+---
+
+## 🐳 DevOps & Containerization
+
+DataFix AI includes production-ready DevOps automation across **Git & GitHub**, **Docker**, **Docker Compose**, **GitHub Actions CI/CD**, and **Docker Hub**:
+
+- **Containerized Services**: Multi-stage [frontend/Dockerfile](frontend/Dockerfile) (Node 20 Alpine, standalone Next.js, non-root) and [backend/Dockerfile](backend/Dockerfile) (Python 3.11 Slim, FastAPI/Uvicorn, non-root)
+- **One-Command Orchestration**: Run `docker compose up --build` using [compose.yaml](compose.yaml) with dedicated bridge networking (`datafix-network`) and persistent named volumes (`datafix_db`, `datafix_uploads`, `datafix_cleaned`, `datafix_reports`)
+- **Automated CI/CD**: Configured in [.github/workflows/ci-cd.yml](.github/workflows/ci-cd.yml) with isolated Pytest integration tests ([tests/test_api_integration.py](tests/test_api_integration.py)), Docker smoke tests, Docker Hub image publishing, and rollback-capable SSH deployment
+- **Full Documentation**: See [DEVOPS_GUIDE.md](DEVOPS_GUIDE.md) for step-by-step setup, safe local-to-Docker data migration, and troubleshooting.

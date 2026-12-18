@@ -8,11 +8,13 @@ import numpy as np
 from fastapi import UploadFile, HTTPException
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UPLOADS_DIR = os.path.join(BASE_DIR, "uploads")
-CLEANED_DIR = os.path.join(BASE_DIR, "cleaned")
+UPLOADS_DIR = os.getenv("UPLOADS_DIR", os.path.join(BASE_DIR, "uploads"))
+CLEANED_DIR = os.getenv("CLEANED_DIR", os.path.join(BASE_DIR, "cleaned"))
+REPORTS_DIR = os.getenv("REPORTS_DIR", os.path.join(BASE_DIR, "reports"))
 
 os.makedirs(UPLOADS_DIR, exist_ok=True)
 os.makedirs(CLEANED_DIR, exist_ok=True)
+os.makedirs(REPORTS_DIR, exist_ok=True)
 
 ALLOWED_EXTENSIONS = {".csv", ".xlsx", ".xls"}
 
@@ -167,9 +169,8 @@ def delete_dataset_files(dataset_id: str) -> List[str]:
         return deleted_files
 
     target_directories = [UPLOADS_DIR, CLEANED_DIR]
-    reports_dir = os.path.join(BASE_DIR, "reports")
-    if os.path.exists(reports_dir):
-        target_directories.append(reports_dir)
+    if REPORTS_DIR and os.path.exists(REPORTS_DIR):
+        target_directories.append(REPORTS_DIR)
 
     for directory in target_directories:
         if not os.path.exists(directory):

@@ -1,0 +1,11 @@
+CustomerID,Name,Age,Email,PhoneNumber,City,PurchaseAmount,LoyaltyPoints,RegistrationDate
+C100,Aarav Sharma,28,aarav.sharma@example.com,+91-9800000100,Bengaluru,1200.0,60,2024-01-10
+C101,Diya Iyer,32,diya.iyer@example.com,+91-9800000101,Mumbai,1500.0,75,2024-02-14
+C102,Rohan Khan,35,rohan.khan@example.com,+91-9800000102,Chennai,1800.0,90,2024-03-18
+C103,Meera Verma,41,meera.verma@example.com,+91-9800000103,Hyderabad,2100.0,105,2024-04-22
+C104,Kabir Rao,29,kabir.rao@example.com,+91-9800000104,Pune,1400.0,70,2024-05-05
+C105,Ananya Reddy,38,ananya.reddy@example.com,+91-9800000105,Bengaluru,1950.0,98,2024-06-11
+C106,Ishaan Shetty,45,ishaan.shetty@example.com,+91-9800000106,Mumbai,2300.0,115,2024-07-19
+C107,Sara Nair,27,sara.nair@example.com,+91-9800000107,Chennai,1150.0,58,2024-08-23
+C108,Neha Patel,33,neha.patel@example.com,+91-9800000108,Hyderabad,1650.0,82,2024-09-12
+C109,Arjun Gupta,39,arjun.gupta@example.com,+91-9800000109,Pune,2050.0,102,2024-10-03

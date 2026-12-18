@@ -13,8 +13,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy import text
 
-from backend.database import init_db
+from backend.database import init_db, engine
 from backend.routes.upload import router as upload_router
 from backend.routes.analysis import router as analysis_router
 from backend.routes.repair import router as repair_router
@@ -36,10 +37,17 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Configure CORS for developer ease and frontend connectivity
+# Configure CORS from environment with safe local/container defaults
+_cors_origins_env = os.getenv("CORS_ORIGINS", "*").strip()
+_allow_origins = (
+    ["*"]
+    if _cors_origins_env == "*"
+    else [origin.strip() for origin in _cors_origins_env.split(",") if origin.strip()]
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -83,8 +91,16 @@ def root():
 
 @app.get("/api/health", tags=["General"])
 def health_check():
-    """Health check endpoint."""
-    return {"status": "ok", "app": "DataFix AI Backend"}
+    """Health check endpoint verifying API and database connectivity."""
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return {"status": "ok", "app": "DataFix AI Backend", "database": "connected"}
+    except Exception as exc:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "error", "app": "DataFix AI Backend", "database": str(exc)},
+        )
 
 
 if __name__ == "__main__":

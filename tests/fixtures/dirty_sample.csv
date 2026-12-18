@@ -1,0 +1,13 @@
+CustomerID,Name,Age,Email,PhoneNumber,City,PurchaseAmount,LoyaltyPoints,RegistrationDate
+C200,Aarav Sharma,28,aarav.sharma@example.com,+91-9800000200,Bengaluru,1200,60,2024-01-10
+C201,Diya Iyer,,diya.iyer@example.com,+91-9800000201,Mumbai,1500,75,2024-02-14
+C202,Rohan Khan,35,,+91-9800000202,Chennai,1800,90,2024-03-18
+C203,Meera Verma,41,meera.verma@example.com,+91-9800000203, pune ,2100,105,2024-04-22
+C204,Kabir Rao,29,bad-email,+91-9800000204,Pune,1400,70,2024-05-05
+C205,Ananya Reddy,38,ananya.reddy@example.com,+91-9800000205,Bengaluru,1950,98,2027-01-15
+C206,Ishaan Shetty,45,ishaan.shetty@example.com,+91-9800000206,Mumbai,2300,115,2024-07-19
+C207,Sara Nair,27,sara.nair@example.com,+91-9800000207,Chennai,95000,58,2024-08-23
+C208,Neha Patel,33,neha.patel@example.com,+91-9800000208,Hyderabad,1650,82,2024-09-12
+C209,Arjun Gupta,39,arjun.gupta@example.com,+91-9800000209,Pune,2050,102,2024-10-03
+C200,Aarav Sharma,28,aarav.sharma@example.com,+91-9800000200,Bengaluru,1200,60,2024-01-10
+C299,Neha Patel,33,neha.patel@example.com,+91-9800000208,Hyderabad,1650,82,2024-09-12

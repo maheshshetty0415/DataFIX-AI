@@ -21,6 +21,13 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DB_PATH = os.path.join(BASE_DIR, "datafix.db")
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DEFAULT_DB_PATH}")
 
+if DATABASE_URL.startswith("sqlite:///"):
+    _db_file = DATABASE_URL.replace("sqlite:///", "", 1)
+    if _db_file and _db_file != ":memory:":
+        _db_dir = os.path.dirname(os.path.abspath(_db_file))
+        if _db_dir:
+            os.makedirs(_db_dir, exist_ok=True)
+
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 
 engine = create_engine(
